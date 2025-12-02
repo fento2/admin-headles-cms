@@ -18,7 +18,7 @@ export const useKeepLogin = () => {
 
         const accessToken = localStorage.getItem("accessToken");
 
-        if (!accessToken) return;
+        if (!accessToken) return router.replace("/sign-in");
 
         const res = await apiCallBe.get("/auth/keep-login", {
           headers: {

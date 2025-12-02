@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Maximize, MinimizeIcon, } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export const FullscreenButton = () => {
     const [isFullscreen, setIsFullscreen] = useState(false);
@@ -27,12 +28,20 @@ export const FullscreenButton = () => {
     };
 
     return (
-        <Button
-            variant="outline"
-            className="rounded-none hover:bg-gray-300 h-full"
-            onClick={toggleFullscreen}
-        >
-            {isFullscreen ? <MinimizeIcon /> : <Maximize />}
-        </Button>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button
+                    variant="outline"
+                    className="rounded-none hover:bg-gray-300 h-full"
+                    onClick={toggleFullscreen}
+                >
+                    {isFullscreen ? <MinimizeIcon /> : <Maximize />}
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+                {isFullscreen ? 'Minimize' : "Fullscreen"}
+            </TooltipContent>
+        </Tooltip>
+
     );
 };

@@ -12,6 +12,7 @@ export const RenderLeaf = (props: RenderLeafProps) => {
   if (leaf.underline) children = <u>{children}</u>;
   if (leaf.fontSize) children = <span className={cn(leaf.fontSize)}>{children}</span>;
   if (leaf.strikethrough) children = <span style={{ textDecoration: "line-through" }}>{children}</span>
+  if (leaf.color) children = <span style={{ color: leaf.color }}>{children}</span>
 
   return <span {...props.attributes}>{children}</span>;
 

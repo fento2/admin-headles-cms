@@ -14,15 +14,24 @@ const WrapperApp = ({ children }: WrapperAppProps) => {
     const pathname = usePathname()
 
     const shouldHide = ["/rich-text-editor", "/sign-in"]
-    const hideOn = shouldHide.some((v) => v === pathname)
+    const hideOn = shouldHide.some((v) => v == pathname)
     return (
         <>
-            <SidebarProvider>
-                <SidebarProvider>
-                    {hideOn ? children : <Navigation>{children}</Navigation>}
-                </SidebarProvider>
-            </SidebarProvider >
 
+            {hideOn ?
+                <>
+                    {children}
+
+                </>
+                :
+                <>
+                    <SidebarProvider>
+
+                        <Navigation>{children}</Navigation>
+
+                    </SidebarProvider>
+                </>
+            }
 
         </>
 
