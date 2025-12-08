@@ -29,7 +29,7 @@ type NavigationProps = {
 
 
 export const Navigation = ({ children }: NavigationProps) => {
-    const { state, toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
+    const { state, openMobile, setOpenMobile } = useSidebar();
 
     const user = useUserStore((state) => state.user)
     const pathname = usePathname()
@@ -85,7 +85,7 @@ export const Navigation = ({ children }: NavigationProps) => {
 
 
 export const Navbar = () => {
-    const { state, toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
+    const { isMobile } = useSidebar();
     const user = useUserStore((state) => state.user);
     if (!isMobile) return null
     return (

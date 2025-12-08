@@ -1,7 +1,6 @@
 "use client"
 import { Navbar, Navigation } from "@/components/shared/Navigation";
-import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { SidebarProvider, } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import React from "react";
 

@@ -22,7 +22,7 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
 
     const TWEEN_FACTOR_BASE = useMemo(() => (element.style === "parallax" ? 0.4 : 0), [element.style]);
 
-    const { emblaRef, emblaApi } = useEmblaCarouselParalax(TWEEN_FACTOR_BASE, { dragFree: false });
+    const { emblaApi } = useEmblaCarouselParalax(TWEEN_FACTOR_BASE, { dragFree: false });
 
     const { scrollSnaps, onDotButtonClick, selectedIndex } = useDotButton(emblaApi);
 
