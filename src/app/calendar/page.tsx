@@ -47,6 +47,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Trash, Plus, Edit } from "lucide-react";
+import { CalendarSkeleton } from "@/features/calendar/CalendarSkeletor";
 
 type Calendar = {
     id: number;
@@ -62,15 +63,19 @@ const CalendarPage = () => {
     const [openDialog, setOpenDialog] = useState(false);
     const [formData, setFormData] = useState({ name: "", src: "" });
     const [formError, setFormError] = useState<{ name?: string; src?: string }>({});
+    const [loading, setLoading] = useState(false)
 
     // GET calendars
     const getCalendarList = async () => {
         try {
+            setLoading(true)
             const { data } = await apiCallBe.get("/asset/calendar");
             setCalendars(data.result.data);
             console.log(data)
         } catch (error) {
             console.log(error);
+        } finally {
+            setLoading(false)
         }
     };
 
@@ -91,7 +96,6 @@ const CalendarPage = () => {
         // Validasi Zod
         const result = calendarSchema.safeParse(formData);
         if (!result.success) {
-
             console.error(result.error);
             ;
 
@@ -207,36 +211,45 @@ const CalendarPage = () => {
 
             {/* MOBILE LIST */}
             <div className="space-y-4 md:hidden">
-                {calendars.map((calendar) => (
-                    <div
-                        key={calendar.id}
-                        className="border rounded-lg p-4 shadow-sm bg-white"
-                    >
-                        <p className="font-semibold text-lg">{calendar.name}</p>
 
-                        <div className="mt-2">
-                            <a
-                                href={calendar.src}
-                                target="_blank"
-                                className="text-blue-500 underline break-all"
+                {
+                    calendars.length ? <>
+                        {calendars.map((calendar) => (
+                            <div
+                                key={calendar.id}
+                                className="border rounded-lg p-4 shadow-sm bg-white"
                             >
-                                view
-                            </a>
-                        </div>
+                                <p className="font-semibold text-lg">{calendar.name}</p>
 
-                        <div className="flex gap-2 mt-4">
-                            <Button variant="outline" size="sm" onClick={() => editCalendar(calendar)} className="flex-1">
-                                <Edit size={16} />
-                                Edit
-                            </Button>
+                                <div className="mt-2">
+                                    <a
+                                        href={calendar.src}
+                                        target="_blank"
+                                        className="text-blue-500 underline break-all"
+                                    >
+                                        view
+                                    </a>
+                                </div>
 
-                            <Button variant="destructive" size="sm" onClick={() => deleteCalendar(calendar.id)} className="flex-1">
-                                <Trash size={16} />
-                                Delete
-                            </Button>
-                        </div>
-                    </div>
-                ))}
+                                <div className="flex gap-2 mt-4">
+                                    <Button variant="outline" size="sm" onClick={() => editCalendar(calendar)} className="flex-1">
+                                        <Edit size={16} />
+                                        Edit
+                                    </Button>
+
+                                    <Button variant="destructive" size="sm" onClick={() => deleteCalendar(calendar.id)} className="flex-1">
+                                        <Trash size={16} />
+                                        Delete
+                                    </Button>
+                                </div>
+                            </div>
+                        ))}
+                    </> :
+                        <>
+                            {loading ? <CalendarSkeleton /> : <span>No Calendar Found </span>}
+                        </>
+                }
+
             </div>
 
         </div>

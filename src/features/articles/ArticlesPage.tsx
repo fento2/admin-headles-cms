@@ -11,7 +11,7 @@ import {
 import { ArticleStatus } from "@/features/articles/type";
 import { useInterceptor } from "@/lib/axios/interceptors";
 import { Header } from "@/features/articles/Header";
-import { ArticleList } from "@/features/articles/ArticleList";
+import { ArticleList, ArticleListSkeleton } from "@/features/articles/ArticleList";
 import { useGetCategories } from "@/features/categories/api/useGetCategory";
 import { useGetMyArticleList } from "@/features/articles/api/useGetMyArticleList";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ export const ArticlesPage = () => {
         status,
         totalPages,
         page,
+        loading
     } = useGetMyArticleList();
 
     const { categories: categoryList } = useGetCategories();
@@ -226,8 +227,11 @@ export const ArticlesPage = () => {
                     showChekBox={!showCheckbox}
                     toggleSelect={toggleSelect}
                 />
+
             ) : (
-                <Card className="p-4">Belum ada list article dari API</Card>
+                <>
+                    {loading ? <ArticleListSkeleton /> : <div className="text-center my-24">Create Your Article!</div>}
+                </>
             )}
 
             {/* Pagination */}

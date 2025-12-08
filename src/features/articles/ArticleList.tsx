@@ -95,3 +95,36 @@ export const ArticleList = ({
         </div>
     );
 };
+
+
+export const ArticleListSkeleton = ({ count = 6 }) => {
+    return (
+        <div className="
+        grid
+        grid-cols-1
+        sm:grid-cols-2
+        lg:grid-cols-3
+        gap-5
+    ">
+            {Array.from({ length: count }).map((_, idx) => (
+                <Card key={idx} className="rounded-none border overflow-hidden animate-pulse">
+                    <CardContent className="p-0">
+                        {/* Image placeholder */}
+                        <div className="relative w-full h-48 sm:h-52 lg:h-56 bg-gray-200" />
+
+                        {/* Text placeholders */}
+                        <div className="p-4 space-y-2">
+                            <div className="h-5 w-3/4 bg-gray-300 rounded"></div> {/* title */}
+                            <div className="h-4 w-1/2 bg-gray-300 rounded"></div> {/* category */}
+                            <div className="flex justify-between mt-2">
+                                <div className="h-3 w-1/6 bg-gray-300 rounded"></div> {/* language */}
+                                <div className="h-3 w-1/4 bg-gray-300 rounded"></div> {/* date */}
+                            </div>
+                            <div className="h-4 w-1/3 bg-gray-300 rounded mt-2"></div> {/* status */}
+                        </div>
+                    </CardContent>
+                </Card>
+            ))}
+        </div>
+    );
+};

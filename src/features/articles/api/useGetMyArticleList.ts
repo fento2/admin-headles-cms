@@ -36,9 +36,11 @@ export const useGetMyArticleList = () => {
   const [articleList, setArticleList] = useState<ArticleType[]>([]);
   const [limit] = useState(8);
   const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   const getArticleList = useCallback(async () => {
     try {
+      setLoading(true);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const queryParams: any = { page, limit, sortBy, sortOrder };
       if (categoryId) queryParams.categoryId = categoryId;
@@ -53,6 +55,8 @@ export const useGetMyArticleList = () => {
       setTotalPages(data.result.data.meta.totalPages);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   }, [categoryId, limit, page, sortBy, sortOrder, status, lang]);
 
@@ -100,6 +104,7 @@ export const useGetMyArticleList = () => {
     setSortBy,
     setSortOrder,
     categoryId,
+    loading,
     status,
     sortBy,
     sortOrder,

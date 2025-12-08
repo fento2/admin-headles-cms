@@ -14,6 +14,7 @@ const WrapperApp = ({ children }: WrapperAppProps) => {
     useInterceptor() // must on top
     useKeepLogin();
 
+
     return (
         <>
             <SidebarWrapper>

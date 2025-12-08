@@ -1,3 +1,4 @@
+"use client";
 import { apiCallBe } from "@/lib/axios/config";
 import { useSaveButtonStore } from "@/lib/zustand/useSaveButtonStore";
 
@@ -70,6 +71,7 @@ export const useUploadImages = ({ articleId }: UseUploadBannerProps) => {
       );
 
       setIsSaved(true);
+      console.log(data);
       const uploadedImages: ResponseImage[] = data.result.data;
       return uploadedImages;
     } catch (err) {
