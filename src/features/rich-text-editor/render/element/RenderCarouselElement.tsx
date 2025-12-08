@@ -8,7 +8,6 @@ import { CustomEditor } from "../../types";
 import { Button } from "@/components/ui/button";
 
 import { useDotButton, useEmblaCarouselParalax } from "@/lib/embla/emblaCarouselControl";
-import { useCheckModeEditor } from "../../useCheckModeEditor";
 import { cn } from "@/lib/utils";
 
 
@@ -21,9 +20,7 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
 
     const [showSettings, setShowSettings] = useState(false);
 
-    const { modeEditor, } = useCheckModeEditor()
-
-    const TWEEN_FACTOR_BASE = useMemo(() => (element.mode === "parallax" ? 0.3 : 0), [element.mode]);
+    const TWEEN_FACTOR_BASE = useMemo(() => (element.style === "parallax" ? 0.4 : 0), [element.style]);
 
     const { emblaRef, emblaApi } = useEmblaCarouselParalax(TWEEN_FACTOR_BASE, { dragFree: false });
 
@@ -43,14 +40,14 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
         <div {...attributes} className="relative group mb-2" contentEditable={false}>
             {/* Carousel container */}
             <div className="embla">
-                <div className="w" >
+                <div className="" >
                     <div className="embla__container" >
                         {element.images.map((img, index) => (
-                            <div className={cn("embla__slide ", { "flex-[0_0_100%]!": element.mode === 'default' })} key={index}>
+                            <div className={cn("embla__slide ")} key={index}>
                                 <div className="embla__parallax">
                                     <div className="embla__parallax__layer">
                                         <div className="embla__slide__img embla__parallax__img">
-                                            <div className="aspect-video max-h-130">
+                                            <div className="aspect-video">
                                                 <Image
                                                     fill
                                                     className="object-cover"
@@ -90,8 +87,10 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
                 Settings
             </Button>
 
-            <div className="bg-black/50 text-background flex items-center justify-center w-full h-full absolute top-0">
-                Slide only working in view mode
+            <div className="w-full text-center text-background flex items-center justify-center h-full absolute top-0">
+                <span className="w-full text-5xl font-sans bg-black/50">
+                    Slides only work in view mode
+                </span>
             </div>
 
             {showSettings && (
@@ -100,7 +99,7 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
                     <div>
                         <div className="font-semibold">
                             <span>
-                                Mode
+                                Style
                             </span>
                         </div>
                         {["default", "parallax"].map((m) => (
@@ -108,12 +107,12 @@ export const RenderCarouselElementInner = ({ element, attributes, children }: Ca
                                 key={m}
                                 size="sm"
                                 variant="ghost"
-                                className={element.mode === m ? "bg-gray-200" : ""}
+                                className={element.style === m ? "bg-gray-200" : ""}
                                 onMouseDown={(e) => {
                                     e.preventDefault();
                                     Transforms.setNodes(
                                         editor,
-                                        { mode: m as EmblaCarouselElement["mode"] },
+                                        { style: m as EmblaCarouselElement["style"] },
                                         { at: ReactEditor.findPath(editor, element) }
                                     );
                                 }}

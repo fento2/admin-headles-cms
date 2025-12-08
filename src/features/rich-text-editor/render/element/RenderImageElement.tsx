@@ -11,12 +11,11 @@ import { Button } from "@/components/ui/button";
 
 type ImageElementComponentProps = {
     element: ImageElement;
-    isEditor: boolean
 } & RenderElementProps;
 
 const objectFitOptions = ["object-cover", "object-contain"] as const;
 
-export const ImageElementComponent = ({ element, attributes, children, isEditor = true }: ImageElementComponentProps) => {
+export const ImageElementComponent = ({ element, attributes, children }: ImageElementComponentProps) => {
     const editor = useSlateStatic() as CustomEditor;
 
     const node = useSlateSelector((ed) => {
@@ -58,26 +57,23 @@ export const ImageElementComponent = ({ element, attributes, children, isEditor 
     };
 
     return (
-        <div {...attributes}>
+        <div {...attributes} contentEditable={false}>
             <div className="relative">
                 <div
                     className={`relative w-full ${heightLevelsImage[levelIndex].value} cursor-pointer`}
                     onClick={() => {
 
+                        setShowHeightSelector(!showHeightSelector)
 
-                        if (isEditor) {
-
-                            setShowHeightSelector(!showHeightSelector)
-                        }
                     }
                     }
                 >
-                    <Image
-                        src={node.url}
-                        alt={node.alt}
+                    {node.image.url && <Image
+                        src={node.image.url}
+                        alt={node.image.alt}
                         fill
                         className={objectImage}
-                    />
+                    />}
                 </div>
 
                 {showHeightSelector && (

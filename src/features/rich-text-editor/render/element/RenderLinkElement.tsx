@@ -34,7 +34,8 @@ export const RenderLinkElement = ({
             href={element.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`text-blue-600 underline underline-offset-2 hover:text-blue-800 ${selected ? "outline outline-gray-300" : ""
+            style={{ color: element.color }}
+            className={`text-blue-600 underline underline-offset-2 hover:no-underline cursor-pointer ${selected ? "outline outline-gray-300" : ""
                 }`}
             onDoubleClick={handleEditUrl} // double-click untuk edit URL
         >

@@ -92,7 +92,7 @@ const LoginPage = () => {
                             type="submit"
                             disabled={loading}
 
-                        >Login</Button>}
+                        >Sign In</Button>}
                     </CardFooter>
                 </Card>
             </div>

@@ -14,10 +14,8 @@ interface IndentButtonProps {
 
 export const IndentButton = ({ step = 1, type, children }: IndentButtonProps) => {
 
-    // Selector ambil editor instance (stabil & tidak bikin rerender berlebihan)
     const editor = useSlateSelector((e) => e as CustomEditor);
 
-    // Selector hanya ambil indent dari node aktif → efisien
     const currentIndent = useSlateSelector((ed) => {
         const [match] = Editor.nodes(ed, {
             match: (node) =>

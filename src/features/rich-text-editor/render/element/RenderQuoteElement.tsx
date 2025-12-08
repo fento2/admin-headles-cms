@@ -10,12 +10,13 @@ type RenderQuoteElementProps = {
 export const RenderQuoteElement = ({ attributes, children, element, }: RenderQuoteElementProps) => {
     return (
         <div  {...attributes} className={cn("flex", element.align === 'center' ? "justify-center" : element.align === "right" ? "justify-end" : "justify-start",
-            'text-slate-700 italic'
-        )}>
+            indentLevelToClass(element.indent ?? 0)
+
+        )} >
             <blockquote
                 style={{ borderLeftColor: element.color, color: element.color, }}
                 className={cn(
-                    "md:border-l-2 border-l-2 border-slate-300 md:pl-4 pl-2 italic max-w-full s shrink"
+                    "md:border-l-2 border-l-2 border-slate-500 md:pl-12 pl-4 max-w-full shrink text-slate-700 italic"
                 )}
             >
 

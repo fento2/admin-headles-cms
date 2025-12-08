@@ -8,18 +8,18 @@ import {
     SidebarTrigger,
     useSidebar,
 } from "@/components/ui/sidebar";
-import { NewspaperIcon, FileIcon } from "lucide-react";
+import { NewspaperIcon, TagIcon, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
-import React, { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import React from "react";
 import Link from "next/link";
 import { useUserStore } from "@/lib/zustand/useStore";
+import { usePathname } from "next/navigation";
 
 const SIDEBAR_MENU = [
-    { name: "Articles", href: "/", icon: <NewspaperIcon /> },
-    { name: "Asset", href: "/asset", icon: <FileIcon /> },
-
+    { name: "Articles", href: "/articles", icon: <NewspaperIcon /> },
+    { name: "Categories", href: "/categories", icon: <TagIcon /> },
+    { name: "Calendar", href: "/calendar", icon: <Calendar /> },
 ];
 
 
@@ -30,34 +30,31 @@ type NavigationProps = {
 
 export const Navigation = ({ children }: NavigationProps) => {
     const { state, toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
-    const pathname = usePathname();
 
     const user = useUserStore((state) => state.user)
-
-    useEffect(() => {
-
-    }, [])
-
+    const pathname = usePathname()
     return (
         <>
 
-            < Sidebar variant="sidebar" collapsible="icon" >
+            < Sidebar variant="sidebar" collapsible="icon"  >
                 <SidebarHeader>
                     <div className={cn("flex items-center justify-between")}>
                         <span className={cn("text-xl font-bold", { hidden: state === "collapsed" })}>
                             {user.email}
                         </span>
-                        <SidebarTrigger onClick={() => toggleSidebar()} />
+                        <SidebarTrigger />
                     </div>
                 </SidebarHeader>
                 <Separator />
 
                 <SidebarContent>
-                    <SidebarMenu>
+                    <SidebarMenu className="-space-y-1">
                         {SIDEBAR_MENU.map((item, i) => (
-                            <Link key={i} href={item.href}>
-                                <div className="hover:bg-accent cursor-pointer">
-                                    <SidebarMenuItem >
+                            <Link key={i} href={item.href} onClick={() => {
+                                setOpenMobile(!openMobile)
+                            }}>
+                                <div className={cn("cursor-pointer hover:bg-gray-300", { "bg-gray-300": pathname.includes(item.href) })}>
+                                    <SidebarMenuItem className="">
                                         <div className="flex items-center gap-2 pl-2 py-3">
 
                                             {item.icon}
@@ -71,8 +68,8 @@ export const Navigation = ({ children }: NavigationProps) => {
                                             </span>
                                         </div>
                                     </SidebarMenuItem>
-                                    <Separator />
                                 </div>
+                                <Separator />
                             </Link>
 
                         ))}
@@ -84,4 +81,31 @@ export const Navigation = ({ children }: NavigationProps) => {
 
 
     );
+}
+
+
+export const Navbar = () => {
+    const { state, toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
+    const user = useUserStore((state) => state.user);
+    if (!isMobile) return null
+    return (
+        <>
+            <nav className="w-full h-11 border fixed top-0 py-2 px-2 bg-background z-50 flex justify-between">
+                <div className="flex justify-between">
+                    <SidebarTrigger />
+                </div>
+                <span
+                    className={cn("text-lg font-bold", {
+
+                    })}
+                >
+                    {user.email}
+                </span>
+                <div>
+
+                </div>
+
+            </nav>
+        </>
+    )
 }

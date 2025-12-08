@@ -1,6 +1,8 @@
 import { apiCallBe, ApiResponse } from "@/lib/axios/config";
 import { useUserStore } from "@/lib/zustand/useStore";
+import { isAxiosError } from "axios";
 import { useState } from "react";
+import { toast } from "sonner";
 import z from "zod";
 
 const loginSchema = z.object({
@@ -25,7 +27,7 @@ export const useLogin = () => {
     password: "",
     rememberMe: false,
   });
-  const [erorr, setErorr] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const setUser = useUserStore((state) => state.setUser);
   const setIsLogin = useUserStore((state) => state.setIsLogin);
@@ -35,7 +37,7 @@ export const useLogin = () => {
       const result = loginSchema.safeParse(dataLogin);
       if (!result.success) {
         console.log(result);
-        setErorr(result.error.issues[0].message);
+        setError(result.error.issues[0].message);
         return;
       }
       setLoading(true);
@@ -48,9 +50,13 @@ export const useLogin = () => {
         localStorage.setItem("accessToken", data.result.data.accessToken);
         setUser(data.result.data);
         setIsLogin(true);
+        toast(`Welcome${data.result.data.name}`);
       }
     } catch (error) {
       console.log(error);
+      if (isAxiosError(error)) {
+        toast(error.response?.data.result.erorr);
+      }
     } finally {
       setLoading(false);
     }
@@ -59,8 +65,8 @@ export const useLogin = () => {
     showPass,
     setShowPass,
     loading,
-    setErorr,
-    erorr,
+    setErorr: setError,
+    erorr: error,
     setDataLogin,
     dataLogin,
     handleSubmit,

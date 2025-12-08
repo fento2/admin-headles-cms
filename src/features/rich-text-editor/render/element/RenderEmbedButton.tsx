@@ -75,7 +75,7 @@ const RenderEmbedElementIner = ({ attributes, element, children }: RenderEmbedEl
 
     const url = toEmbedURL(element.url)
     return (
-        <div {...attributes}>
+        <div {...attributes} >
             <div className="relative w-full aspect-video">
                 {url ? <iframe
                     src={url}

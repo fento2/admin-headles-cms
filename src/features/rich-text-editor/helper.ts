@@ -9,7 +9,6 @@ import {
 import { CustomEditor } from "./types";
 import { Element, Transforms } from "slate";
 import { nanoid } from "nanoid";
-import { EmblaCarouselElement } from "@/lib/slate/slate";
 
 export const indentLevelToClass = (level?: number) => {
   switch (level) {
@@ -55,14 +54,15 @@ export const fontSize = [
   },
 ];
 
-export const initialValue: Descendant = {
-  id: nanoid(),
-  type: "paragraph",
-  children: [{ text: "", fontSize: fontSize[1].value }],
-  align: "left",
-  indent: 0,
-};
-
+export const initialValue: Descendant[] = [
+  {
+    id: nanoid(),
+    type: "paragraph",
+    children: [{ text: "write somethig...", fontSize: fontSize[1].value }],
+    align: "left",
+    indent: 0,
+  },
+];
 export const heightLevelsImage = [
   { level: 1, value: "h-32 md:h-40 lg:h-48" },
   { level: 2, value: "h-40 md:h-56 lg:h-64" },
@@ -72,10 +72,11 @@ export const heightLevelsImage = [
 ];
 
 export const presetColors = [
-  { name: "Primary", value: "#2563EB" },
-  { name: "Secondary", value: "#D97706" },
-  { name: "Success", value: "#16A34A" },
-  { name: "Danger", value: "#DC2626" },
+  { name: "Primary", value: "oklch(0.3865 0.1249 22.4315)" },
+  { name: "Secondary", value: "#d97706" },
+  { name: "Accent", value: "oklch(27.9% 0.041 260.031)" },
+  { name: "Quote", value: "#677689" },
+  { name: "Default", value: "black" },
 ];
 
 export const isInParagraph = (editor: Editor, selection: BaseSelection) => {

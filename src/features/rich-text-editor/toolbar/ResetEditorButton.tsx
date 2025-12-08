@@ -18,6 +18,8 @@ export const ResetEditorButton = ({ resetValue }: ResetEditorButtonProps) => {
                         e.preventDefault();
                         if (confirm("This action cannot be undone. Continue?")) {
                             resetValue();
+                            document.location.reload();
+
                         }
                     }}
                 >

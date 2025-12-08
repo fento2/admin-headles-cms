@@ -1,37 +1,25 @@
 "use client"
-import { Navigation } from "@/components/shared/Navigation";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import { useKeepLogin } from "@/features/sign-in/useKeepLogin";
-import { usePathname } from "next/navigation";
+import { useInterceptor } from "@/lib/axios/interceptors";
+
 import React from "react";
+import SidebarWrapper from "./SideBarWrapper";
+import { Toaster } from "@/components/ui/sonner";
 
 type WrapperAppProps = {
     children: React.ReactNode
 };
 
 const WrapperApp = ({ children }: WrapperAppProps) => {
+    useInterceptor() // must on top
     useKeepLogin();
-    const pathname = usePathname()
 
-    const shouldHide = ["/rich-text-editor", "/sign-in"]
-    const hideOn = shouldHide.some((v) => v == pathname)
     return (
         <>
-
-            {hideOn ?
-                <>
-                    {children}
-
-                </>
-                :
-                <>
-                    <SidebarProvider>
-
-                        <Navigation>{children}</Navigation>
-
-                    </SidebarProvider>
-                </>
-            }
+            <SidebarWrapper>
+                <Toaster />
+                {children}
+            </SidebarWrapper>
 
         </>
 

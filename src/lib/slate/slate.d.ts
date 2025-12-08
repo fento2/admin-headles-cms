@@ -57,7 +57,8 @@ export type ListItemElement = {
 export interface GridImageElement {
   id: string;
   type: "grid-image";
-  image: Images[];
+  image: Image[];
+  objectFit: "cover" | "contain";
   columns: number;
   gap: string;
   children: Descendant[];
@@ -66,6 +67,7 @@ export interface GridImageElement {
 export type LinkElement = {
   id: string;
   type: "link";
+  color?: string;
   url: string;
   children: Descendant[];
 };
@@ -73,8 +75,7 @@ export type LinkElement = {
 export type ImageElement = {
   id: string;
   type: "image";
-  url: string;
-  alt: string;
+  image: Image;
   heightLevel: number;
   objectFit?: string;
   children: Descendant[];
@@ -96,16 +97,18 @@ export type QuoteElement = {
   children: Descendant[];
 };
 
-export type Images = {
+export type Image = {
   url: string;
   alt: string;
+  width?: number;
+  height?: number;
 };
 
 export type EmblaCarouselElement = {
   id: string;
   type: "carousel";
-  mode?: "default" | "parallax";
-  images: Images[];
+  style?: "default" | "parallax";
+  images: Image[];
   children: Descendant[];
 };
 

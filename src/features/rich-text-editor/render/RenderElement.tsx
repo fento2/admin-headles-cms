@@ -62,7 +62,7 @@ export const RenderElement = ({ attributes, children, element }: RenderElementPr
             );
 
         case "image":
-            return <ImageElementComponent isEditor element={element} attributes={attributes}>
+            return <ImageElementComponent element={element} attributes={attributes}>
                 {children}
             </ImageElementComponent>;
 
@@ -88,7 +88,7 @@ export const RenderElement = ({ attributes, children, element }: RenderElementPr
 
         case "quote":
             return (
-                <RenderQuoteElement attributes={attributes} element={element} key={element.id}>
+                <RenderQuoteElement attributes={attributes} element={element} >
                     {children}
                 </RenderQuoteElement>
             );

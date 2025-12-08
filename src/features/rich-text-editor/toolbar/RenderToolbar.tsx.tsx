@@ -2,12 +2,11 @@
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ArrowDownToLineIcon, ArrowUpToLineIcon, BoldIcon, Code, GalleryHorizontalIcon, ImageIcon, Images, ItalicIcon, LinkIcon, List, ListIndentDecrease, ListIndentIncrease, ListOrdered, MoveLeftIcon, QuoteIcon, RemoveFormattingIcon, Strikethrough, TextAlignCenter, TextAlignEnd, TextAlignJustify, TextAlignStart, Underline, } from "lucide-react";
+import { ArrowDownToLineIcon, ArrowUpToLineIcon, BoldIcon, Check, Code, GalleryHorizontalIcon, ImageIcon, Images, ItalicIcon, LinkIcon, List, ListIndentDecrease, ListIndentIncrease, ListOrdered, MoveLeftIcon, QuoteIcon, RemoveFormattingIcon, Strikethrough, TextAlignCenter, TextAlignEnd, TextAlignJustify, TextAlignStart, Underline, X, } from "lucide-react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { FullscreenButton } from "./FullScreenButton";
-import { useRichTextStore } from "@/lib/zustand/useRichTextStore";
 import { MarkButton } from "./MarkButton";
 import { AlignButton } from "./AlignButton";
 import { InsertImageButton } from "./InsertImageButton";
@@ -15,22 +14,22 @@ import { InsertGridImageButton } from "./InsertGridImageButton";
 import { InsertLinkButton, } from "./InsertLinkButton";
 import { InsertEmbedButton } from "./InsertEmbedButton";
 import { RemoveMarkButton } from "./RemoveMarkButton";
-import { ResetEditorButton } from "./ResetEditorButton";
 import { ColorModal } from "./ColorModal";
 import { InsertCarouselButton } from "./InsertCaouselButton";
 import { ListButton } from "./ListButton";
 import { IndentButton } from "./IndentButton";
 import { InsertQuoteButton } from "./QuteButton";
 import { FontSize } from "./FontSize";
-import React from "react";
-import { nanoid } from "nanoid";
+import { useToolbar } from "@/lib/zustand/useToolbarStore";
+import { Spinner } from "@/components/ui/spinner";
+import { useSaveButtonStore } from "@/lib/zustand/useSaveButtonStore";
 
 const toolbarVariants = cva(
-    "justify-between gap-20 px-8 lg:px-40 flex h-11 fixed w-full hide-scrollbar z-50 bg-background",
+    "justify-between gap-20 px-8 lg:px-40 flex h-11 fixed w-full hide-scrollbar z-50 bg-gray-50",
     {
         variants: {
             variant: {
-                top: "fixed top-0 border-b",
+                top: "sticky top-0 border-b",
                 bottom: "fixed bottom-0 border-t",
             },
         },
@@ -41,28 +40,53 @@ const toolbarVariants = cva(
 );
 
 
-
 const RenderToolbar = () => {
-    const position = useRichTextStore((state) => state.toolbarPosition)
-
-    const setPosition = useRichTextStore((state) => state.setToolbarPosition)
-
-    const resetValue = useRichTextStore((state) => state.resetValue)
-
+    const position = useToolbar((state) => state.position)
+    const setPosition = useToolbar((state) => state.setPosition)
     const router = useRouter();
+    const isLoadingSave = useSaveButtonStore((state) => state.isLoadingSave);
+    const isSaved = useSaveButtonStore((state) => state.isSaved);
+    const isFailed = useSaveButtonStore((state) => state.isFailed);
+
+
 
     return (
         <div className={cn(toolbarVariants({ variant: position }), 'overflow-auto')}>
 
-            <div className="flex h-full">
+            <div className="flex h-full gap-4 items-center">
                 <Button
-                    variant="ghost"
+                    variant="default"
                     className="rounded-none hover:gap-4 h-full flex items-center"
                     onClick={() => router.back()}
                 >
                     <MoveLeftIcon />
                     Back
                 </Button>
+
+                <Button
+                    variant={isFailed ? "destructive" : 'ghost'}
+                    disabled={isLoadingSave}
+                    className="rounded-none h-full flex items-center gap-2"
+                >
+                    {isLoadingSave ? (
+                        <>
+                            <span>Save</span>
+                            <Spinner />
+                        </>
+                    ) : isSaved ? (
+                        <>
+                            Saved <Check />
+                        </>
+                    ) : isFailed ? (
+                        <>
+                            Failed <X />
+                        </>
+                    ) : (
+                        "Save"
+                    )}
+                </Button>
+
+
             </div>
 
             <div className="flex h-full">
@@ -180,12 +204,12 @@ const RenderToolbar = () => {
                 <RemoveMarkButton>
                     <RemoveFormattingIcon />
                 </RemoveMarkButton>
-
+                {/* 
                 <Separator orientation="vertical" />
 
                 <ResetEditorButton resetValue={() => {
-                    resetValue()
-                }} />
+                    resetValue();
+                }} /> */}
 
                 <Separator orientation="vertical" />
 
